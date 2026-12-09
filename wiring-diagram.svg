@@ -39,7 +39,7 @@
 <text x="486" y="296" font-size="13" font-weight="bold" fill="#111">CFG</text>
 <circle cx="560" cy="250" r="4" fill="#111"/>
 <circle cx="560" cy="290" r="4" fill="#111"/>
-<text x="316" y="336" font-size="12" fill="#555">485_DN (GPIO33): NOT connected —</text>
+<text x="316" y="336" font-size="12" fill="#555">485_EN (GPIO33): NOT connected —</text>
 <text x="316" y="352" font-size="12" fill="#555">the new board switches direction itself</text>
 <text x="316" y="368" font-size="12" fill="#555">IO0 shunt: OFF for normal run</text>
 <line x1="430" y1="380" x2="430" y2="470" stroke="#111" stroke-width="2.5"/>
@@ -125,5 +125,5 @@
 <text x="40" y="908" font-size="13" fill="#333">2. Home Assistant: live tank temps / mode / setpoint = receive works</text>
 <text x="40" y="930" font-size="13" fill="#333">3. Change setpoint 2–3° in HA and confirm the heater accepts it = transmit works (the MAX13487 auto-switches direction)</text>
 <text x="40" y="952" font-size="13" fill="#333">4. If bytes arrive but no valid frames: swap A+ and B− at the module and retest — A/B labels differ between modules, it does no harm</text>
-<text x="40" y="982" font-size="12" fill="#777">As-built reference — EcoNet hardwire build, verified working Dec 9, 2026. Companion notes: as-built-wiring.md</text>
+<text x="40" y="982" font-size="12" fill="#777">As-built reference — EcoNet hardwire build, verified working Dec 9, 2026. Full build notes: README.md</text>
 </svg>
