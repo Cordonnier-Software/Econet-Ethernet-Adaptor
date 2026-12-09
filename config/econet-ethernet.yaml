@@ -19,6 +19,10 @@
 # Notes:
 #   - Ethernet only. The package's WiFi, captive portal (open
 #     fallback hotspot) and WiFi signal sensor are removed below.
+#   - Web page on port 80 (login: web_username / web_password in
+#     secrets.yaml). Works with no internet connection.
+#   - Debug: "Log Level" select and "RS485 Trace" switch (hex dump of
+#     all RS485 traffic) in Home Assistant and on the web page.
 #   - The MAX13487E switches transmit/receive by itself, so no
 #     flow_control_pin is set. If you use a module with DE/RE pins
 #     (MAX485, SP3485...), add:
@@ -73,7 +77,72 @@ ethernet:
   phy_addr: 1
   power_pin: GPIO16
 
+# Logging. VERBOSE is compiled in so it can be switched on at
+# runtime; the device boots at DEBUG (normal ESPHome default).
 logger:
+  level: VERBOSE
+  initial_level: DEBUG
+
+# Built-in web page: http://<device-ip>/ (login from secrets.yaml).
+# Shows all sensors/controls plus the live log.
+web_server:
+  port: 80
+  version: 3
+  log: true
+  # Serve the page's JavaScript from the device itself, so it works
+  # with no internet connection (about 26 KB of flash).
+  local: true
+  auth:
+    username: !secret web_username
+    password: !secret web_password
+
+# --- Debug / trace -------------------------------------------------
+# "Log Level" select: change the log level at runtime from Home
+# Assistant or the web page (NONE ... VERBOSE).
+# "RS485 Trace" switch: hex-dumps every byte on the RS485 bus and
+# raises the log level to VERBOSE. Off at boot; turn it off again
+# when done, it is very chatty.
+globals:
+  - id: rs485_trace_on
+    type: bool
+    restore_value: false
+    initial_value: "false"
+
+select:
+  - platform: logger
+    name: Log Level
+
+switch:
+  - platform: template
+    name: RS485 Trace
+    id: rs485_trace
+    icon: mdi:bug
+    entity_category: config
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - globals.set:
+          id: rs485_trace_on
+          value: "true"
+      - logger.set_level: VERBOSE
+    turn_off_action:
+      - globals.set:
+          id: rs485_trace_on
+          value: "false"
+      - logger.set_level: DEBUG
+
+# Attach a gated hex dump to the package's RS485 UART.
+uart:
+  debug:
+    direction: BOTH
+    dummy_receiver: false
+    after:
+      timeout: 20ms
+    sequence:
+      - lambda: |-
+          if (id(rs485_trace_on)) {
+            UARTDebug::log_hex(direction, bytes, ':');
+          }
 
 api:
   encryption:
