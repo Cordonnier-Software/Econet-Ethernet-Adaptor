@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1010" viewBox="0 0 1240 1010" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1240" height="1010" fill="#ffffff"/>
+
+<!-- Title -->
+<text x="40" y="34" font-size="24" font-weight="bold" fill="#111">EcoNet rebuild — WT32-ETH01 → MAX13487 → Rheem EcoNet port</text>
+<text x="40" y="56" font-size="14" fill="#555">Full from-scratch wiring. POWER OFF while wiring. Wire by pin label, never by wire colour.</text>
+
+<!-- Rails -->
+<rect x="40" y="84" width="1185" height="14" fill="#d43a2f"/>
+<text x="40" y="78" font-size="14" font-weight="bold" fill="#d43a2f">+5V RAIL</text>
+<rect x="40" y="124" width="305" height="14" fill="#2456a6"/>
+<rect x="365" y="124" width="295" height="14" fill="#2456a6"/>
+<rect x="680" y="124" width="545" height="14" fill="#2456a6"/>
+<text x="1150" y="118" font-size="14" font-weight="bold" fill="#2456a6">GND RAIL</text>
+<path d="M 345 138 A 12 12 0 0 1 369 138" fill="none" stroke="#2456a6" stroke-width="3"/>
+
+<!-- Power supply -->
+<rect x="40" y="180" width="200" height="96" fill="#fdf6e3" stroke="#999" stroke-width="1.5" rx="6"/>
+<text x="56" y="208" font-size="15" font-weight="bold" fill="#111">5V / 3A supply</text>
+<text x="56" y="230" font-size="12" fill="#333">MS15-050300-A1</text>
+<text x="56" y="248" font-size="12" fill="#333">barrel → screw adapter</text>
+<text x="56" y="266" font-size="12" fill="#b00">Meter + / − before connecting!</text>
+<line x1="90" y1="180" x2="90" y2="98" stroke="#d43a2f" stroke-width="3"/>
+<text x="76" y="152" font-size="13" font-weight="bold" fill="#d43a2f">+</text>
+<line x1="150" y1="180" x2="150" y2="138" stroke="#2456a6" stroke-width="3"/>
+<text x="138" y="168" font-size="13" font-weight="bold" fill="#2456a6">−</text>
+
+<!-- WT32 -->
+<rect x="300" y="180" width="260" height="200" fill="#eef4fb" stroke="#2456a6" stroke-width="2" rx="6"/>
+<text x="316" y="208" font-size="16" font-weight="bold" fill="#111">WT32-ETH01 (ESP32)</text>
+<text x="316" y="228" font-size="12" fill="#555">silkscreen labels in bold</text>
+<line x1="340" y1="180" x2="340" y2="98" stroke="#d43a2f" stroke-width="3"/>
+<circle cx="340" cy="180" r="4" fill="#d43a2f"/>
+<text x="322" y="172" font-size="13" font-weight="bold" fill="#111">5V</text>
+<line x1="420" y1="180" x2="420" y2="138" stroke="#2456a6" stroke-width="3"/>
+<circle cx="420" cy="180" r="4" fill="#2456a6"/>
+<text x="400" y="172" font-size="13" font-weight="bold" fill="#111">GND</text>
+<text x="470" y="256" font-size="13" font-weight="bold" fill="#111">IO14</text>
+<text x="486" y="296" font-size="13" font-weight="bold" fill="#111">CFG</text>
+<circle cx="560" cy="250" r="4" fill="#111"/>
+<circle cx="560" cy="290" r="4" fill="#111"/>
+<text x="316" y="336" font-size="12" fill="#555">485_DN (GPIO33): NOT connected —</text>
+<text x="316" y="352" font-size="12" fill="#555">the new board switches direction itself</text>
+<text x="316" y="368" font-size="12" fill="#555">IO0 shunt: OFF for normal run</text>
+<line x1="430" y1="380" x2="430" y2="470" stroke="#111" stroke-width="2.5"/>
+<rect x="300" y="470" width="260" height="56" fill="#f2f2f2" stroke="#999" stroke-width="1.5" rx="6"/>
+<text x="316" y="494" font-size="14" font-weight="bold" fill="#111">Router / LAN</text>
+<text x="316" y="514" font-size="12" fill="#333">Cat 6 from WT32 Ethernet port</text>
+
+<!-- WT32 -> module signal wires. RXD straight; TXD returns through the 1k/2k divider -->
+<line x1="560" y1="250" x2="640" y2="250" stroke="#111" stroke-width="2.5"/>
+<line x1="640" y1="290" x2="618" y2="290" stroke="#111" stroke-width="2.5"/>
+<path d="M 618 290 l -6 -7 l -12 14 l -12 -14 l -6 7" fill="none" stroke="#111" stroke-width="2.5"/>
+<line x1="582" y1="290" x2="560" y2="290" stroke="#111" stroke-width="2.5"/>
+<circle cx="572" cy="290" r="4" fill="#111"/>
+<line x1="572" y1="290" x2="572" y2="262" stroke="#111" stroke-width="2.5"/>
+<path d="M 572 262 L 572 258 A 8 8 0 0 0 572 242 L 572 240" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M 572 182 l -7 8 l 14 14 l -14 14 l 14 14 l -7 8" fill="none" stroke="#111" stroke-width="2.5"/>
+<line x1="572" y1="182" x2="572" y2="138" stroke="#2456a6" stroke-width="2.5"/>
+<text x="600" y="155" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">2kΩ → GND</text>
+<text x="578" y="278" font-size="12" font-weight="bold" fill="#111">1kΩ series</text>
+
+<!-- MAX485 -->
+<rect x="640" y="180" width="240" height="200" fill="#fdf1ec" stroke="#c2512c" stroke-width="2" rx="6"/>
+<text x="656" y="208" font-size="16" font-weight="bold" fill="#111">MAX13487 module (QCCAN)</text>
+<line x1="690" y1="180" x2="690" y2="98" stroke="#d43a2f" stroke-width="3"/>
+<path d="M 678 138 A 12 12 0 0 1 702 138" fill="none" stroke="#2456a6" stroke-width="3"/>
+<circle cx="690" cy="180" r="4" fill="#d43a2f"/>
+<text x="670" y="172" font-size="13" font-weight="bold" fill="#111">VCC</text>
+<line x1="760" y1="180" x2="760" y2="138" stroke="#2456a6" stroke-width="3"/>
+<circle cx="760" cy="180" r="4" fill="#2456a6"/>
+<text x="740" y="172" font-size="13" font-weight="bold" fill="#111">GND</text>
+<text x="656" y="256" font-size="13" font-weight="bold" fill="#111">RXD (in)</text>
+<text x="656" y="296" font-size="13" font-weight="bold" fill="#111">TXD (out)</text>
+<circle cx="640" cy="250" r="4" fill="#111"/>
+<circle cx="640" cy="290" r="4" fill="#111"/>
+<text x="656" y="336" font-size="12" fill="#555">No DE / RE pins — AutoDirection</text>
+<text x="838" y="231" font-size="13" font-weight="bold" fill="#111">A+</text>
+<text x="840" y="271" font-size="13" font-weight="bold" fill="#111">B−</text>
+<circle cx="880" cy="225" r="4" fill="#111"/>
+<circle cx="880" cy="265" r="4" fill="#111"/>
+<text x="656" y="368" font-size="12" fill="#555">Header order on board: GND · RXD · TXD · 5V0</text>
+
+<!-- A/B wires: A+ runs over the top and drops to screw 4; B- steps to screw 3.
+     Pin 3 -> A+, pin 4 -> B- is the current (swapped) orientation. -->
+<path d="M 880 225 L 1000 225 L 1000 450 L 964 450" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M 880 265 L 940 265 L 940 415 L 964 415" fill="none" stroke="#111" stroke-width="2.5"/>
+<text x="648" y="440" font-size="12" fill="#3d7a3d">Confirmed working Dec 9, 2026: pin 3 → A+,</text>
+<text x="648" y="456" font-size="12" fill="#3d7a3d">pin 4 → B− (the "swapped" orientation was right)</text>
+
+<!-- Breakout -->
+<rect x="960" y="300" width="250" height="230" fill="#eef7ee" stroke="#3d7a3d" stroke-width="2" rx="6"/>
+<text x="976" y="330" font-size="15" font-weight="bold" fill="#111">RJ12 BREAKOUT — screws</text>
+<circle cx="960" cy="345" r="4" fill="#999"/>
+<text x="976" y="350" font-size="13" fill="#333">Screw 1 · pin 6 — EMPTY (12V?)</text>
+<circle cx="960" cy="380" r="4" fill="#2456a6"/>
+<text x="976" y="385" font-size="13" fill="#333">Screw 2 · pin 5 — GND → blue rail</text>
+<circle cx="960" cy="415" r="4" fill="#111"/>
+<text x="976" y="420" font-size="13" fill="#333">Screw 3 · pin 4 — to B−</text>
+<circle cx="960" cy="450" r="4" fill="#111"/>
+<text x="976" y="455" font-size="13" fill="#333">Screw 4 · pin 3 — to A+ (grey wire)</text>
+<circle cx="960" cy="485" r="4" fill="#999"/>
+<text x="976" y="490" font-size="13" fill="#333">Screws 5–6 · pins 2, 1 — empty</text>
+<text x="976" y="518" font-size="12" fill="#555">Screw order on the block is REVERSED</text>
+<!-- heater GND wire -->
+<path d="M 1210 380 L 1225 380 L 1225 138" fill="none" stroke="#2456a6" stroke-width="2.5"/>
+<circle cx="1210" cy="380" r="4" fill="#2456a6"/>
+<!-- RJ12 to heater -->
+<line x1="1085" y1="530" x2="1085" y2="590" stroke="#111" stroke-width="4"/>
+<rect x="960" y="590" width="250" height="72" fill="#f2f2f2" stroke="#999" stroke-width="1.5" rx="6"/>
+<text x="976" y="618" font-size="14" font-weight="bold" fill="#111">RHEEM XE50T10HD50U0</text>
+<text x="976" y="638" font-size="12" fill="#333">RJ12 plug → ECONET PORT (not COMM)</text>
+<text x="976" y="654" font-size="12" fill="#333">WiFi dongle removed</text>
+
+<!-- Notes -->
+<text x="40" y="712" font-size="16" font-weight="bold" fill="#111">Before power</text>
+<text x="40" y="738" font-size="13" fill="#333">• IO0 → GND shunt OFF (left on = download mode, Ethernet never starts; GPIO0 is the Ethernet clock)</text>
+<text x="40" y="760" font-size="13" fill="#333">• Barrel + lead marked; polarity meter-checked at the screw adapter (both leads are orange)</text>
+<text x="40" y="782" font-size="13" fill="#333">• Red rail carries exactly: barrel +, WT32 5V, module 5V0. Blue rail: barrel −, WT32 GND, module GND, heater GND (screw 2), the divider's 2k leg</text>
+<text x="40" y="804" font-size="13" fill="#333">• Module TXD reaches CFG only through the 1k/2k divider — never direct (the module swings 5V, the ESP32 pin is 3.3V max)</text>
+<text x="40" y="826" font-size="13" fill="#333">• No external bias resistors: the MAX13487E's fail-safe receiver reads a solid idle on its own (that was the actual fix)</text>
+
+<text x="40" y="860" font-size="16" font-weight="bold" fill="#111">First power-up checks</text>
+<text x="40" y="886" font-size="13" fill="#333">1. Meter CFG → GND, module powered, bus idle: ~3.0–3.4V = divider healthy · below ~2.6V → 680Ω series instead of 1kΩ · above 3.6V → divider legs swapped</text>
+<text x="40" y="908" font-size="13" fill="#333">2. Home Assistant: live tank temps / mode / setpoint = receive works</text>
+<text x="40" y="930" font-size="13" fill="#333">3. Change setpoint 2–3° in HA and confirm the heater accepts it = transmit works (the MAX13487 auto-switches direction)</text>
+<text x="40" y="952" font-size="13" fill="#333">4. If bytes arrive but no valid frames: swap A+ and B− at the module and retest — A/B labels differ between modules, it does no harm</text>
+<text x="40" y="982" font-size="12" fill="#777">As-built reference — EcoNet hardwire build, verified working Dec 9, 2026. Companion notes: as-built-wiring.md</text>
+</svg>
