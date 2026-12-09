@@ -224,7 +224,7 @@ Fixes, best first:
 ## License
 
 [MIT](LICENSE): free to use, modify and share. ESPHome and esphome-econet are separate projects
-under their own licenses.
+under their own licenses (see [NOTICE](NOTICE)).
 
 Rheem and EcoNet are trademarks of their respective owners. This project is not affiliated
 with or endorsed by Rheem. Working on an appliance's control port is at your own risk.

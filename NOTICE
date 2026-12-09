@@ -1,0 +1,15 @@
+EcoNet Ethernet Adaptor
+Copyright (c) 2026 Cordonnier Software
+
+Third-party projects
+
+This repository contains configuration and documentation only. At build time
+the configuration downloads and uses these projects, which are NOT covered by
+the license above and remain under their own licenses:
+
+  ESPHome         https://esphome.io
+                  https://github.com/esphome/esphome
+  esphome-econet  https://github.com/esphome-econet/esphome-econet
+
+Rheem and EcoNet are trademarks of their respective owners. This project is
+not affiliated with or endorsed by Rheem Manufacturing Company.
