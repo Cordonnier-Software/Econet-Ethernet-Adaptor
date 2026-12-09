@@ -8,6 +8,9 @@ to the appliance over its RS485 port and exposes everything to
 - **Local control**: no cloud, keeps working when the internet is down, and responds
   noticeably faster than the stock EcoNet Wi-Fi module.
 - **Encrypted**: the Home Assistant API and over-the-air updates share one encryption key.
+- **Built-in web page**: view and control everything, and watch the live log, from any
+  browser, with or without Home Assistant.
+- **Debug on demand**: switch on detailed logging and a raw RS485 trace at runtime, with no reflash.
 
 All the protocol work is done by the excellent
 **[esphome-econet](https://github.com/esphome-econet/esphome-econet)** project. This repository
@@ -128,6 +131,7 @@ esphome-econet package and removes everything Wi-Fi related.
    cp secrets.yaml.example secrets.yaml
    openssl rand -base64 32      # paste the output as api_encryption_key
    ```
+   Also set `web_username` and `web_password` for the device's web page.
 3. **Choose your appliance package.** In the `packages:` section, set `file:` to the one that
    matches your appliance:
 
@@ -168,6 +172,39 @@ After this, updates go over the network: `esphome run econet-ethernet.yaml --dev
 
 ---
 
+## Web page
+
+The device serves its own web page at `http://<device-ip>/`. Log in with `web_username` /
+`web_password` from your `secrets.yaml`. It shows every sensor and control, plus the live
+device log, and works with no internet connection because the page's files are built into
+the firmware.
+
+Memory is not a concern: with the web page and debug options, the firmware uses about
+**32% of flash and 18% of RAM** on the WT32-ETH01.
+
+## Debug and trace logging
+
+Two controls appear under the device's **Configuration** section in Home Assistant and on
+the web page:
+
+| Control | What it does |
+|---|---|
+| **Log Level** (select) | Changes the log level at runtime: NONE, ERROR, WARN, INFO, CONFIG, DEBUG, VERBOSE. The device boots at DEBUG. |
+| **RS485 Trace** (switch) | Hex-dumps every byte sent (`>>>`) and received (`<<<`) on the RS485 bus, and raises the log level to VERBOSE. Turning it off returns to DEBUG. Always off after a reboot. |
+
+To see the output, open the web page's log panel, the ESPHome dashboard's **Logs**, or run
+`esphome logs econet-ethernet.yaml`. Example trace lines:
+
+```
+[D][uart_debug]: >>> 80:00:10:00:00:80:00:03:40:00:34:00:00:1E:02:01:...
+[D][uart_debug]: <<< 80:00:00:F1:00:80:00:10:00:00:06:00:01:1F:09:01:...
+```
+
+The trace is very chatty, so turn it off when you're done. It's the quickest way to answer
+"is the appliance talking at all?" when filing an issue with esphome-econet.
+
+---
+
 ## Adding to Home Assistant
 
 Home Assistant usually discovers the device on its own (**Settings → Devices & services**).
@@ -180,8 +217,9 @@ If it doesn't, add the **ESPHome** integration manually with the board's IP addr
 
 ## Troubleshooting
 
-Read the device log with `esphome logs econet-ethernet.yaml` (over the network or serial).
-The esphome-econet component prints helpful diagnostics.
+Read the device log on the web page, or with `esphome logs econet-ethernet.yaml` (over the
+network or serial). The esphome-econet component prints helpful diagnostics. For more detail,
+turn on [RS485 Trace](#debug-and-trace-logging).
 
 | Symptom | Likely cause |
 |---|---|
