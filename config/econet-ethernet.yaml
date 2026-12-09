@@ -1,0 +1,86 @@
+# EcoNet Ethernet Adaptor - ESPHome config
+# WT32-ETH01 (ESP32 + LAN8720 Ethernet) + MAX13487E RS485 module
+# https://github.com/Cordonnier-Software/Econet-Ethernet-Adaptor
+#
+# Built on the esphome-econet project:
+#   https://github.com/esphome-econet/esphome-econet
+# Tested with ESPHome 2026.11.2 and esphome-econet v3.8.7 on a
+# Rheem heat pump water heater (XE50T10HD50U0).
+#
+# Before flashing:
+#   1. Copy secrets.yaml.example to secrets.yaml and put a fresh
+#      key in it (see README).
+#   2. Pick the package file that matches your appliance:
+#        Heat pump / hybrid water heater -> econet_heatpump_water_heater.yaml
+#        Electric tank water heater      -> econet_electric_tank_water_heater.yaml
+#        Tankless water heater           -> econet_tankless_water_heater.yaml
+#        HVAC                            -> econet_hvac_*.yaml (see esphome-econet)
+#
+# Notes:
+#   - Ethernet only. The package's WiFi, captive portal (open
+#     fallback hotspot) and WiFi signal sensor are removed below.
+#   - The MAX13487E switches transmit/receive by itself, so no
+#     flow_control_pin is set. If you use a module with DE/RE pins
+#     (MAX485, SP3485...), add:
+#         econet:
+#           flow_control_pin: GPIO33
+#
+# Wiring (full diagram in README.md):
+#   WT32 IO14 (GPIO14, TX) -> module RXD
+#   module TXD -> 1k -> WT32 CFG (GPIO32, RX); CFG -> 2k -> GND
+#   RJ12 pin 3 -> module A+, pin 4 -> module B-, pin 5 -> GND
+
+substitutions:
+  name: econet-water-heater
+  friendly_name: Water Heater
+  tx_pin: GPIO14
+  rx_pin: GPIO32
+  # Pins the econet external component to the same release as the
+  # package below (the package downloads it using this value).
+  github_ref: v3.8.7
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+packages:
+  econet:
+    url: https://github.com/esphome-econet/esphome-econet
+    ref: v3.8.7
+    # CONFIRMED Dec 7, 2026: heat pump / hybrid electric water
+    # heater (hybrid units use this file, NOT electric tank).
+    file: econet_heatpump_water_heater.yaml
+
+# Ethernet-only: drop the package's WiFi, captive portal and WiFi
+# signal sensor (that sensor requires the wifi component).
+wifi: !remove
+captive_portal: !remove
+sensor:
+  - id: !remove wifi_signal_sensor
+
+ethernet:
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    mode: CLK_EXT_IN
+    pin: GPIO0
+  phy_addr: 1
+  power_pin: GPIO16
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    # Bare block = reuse the api encryption key (ESPHome 2026.11
+    # warns that an OTA password wastes flash/RAM).
+    encryption:

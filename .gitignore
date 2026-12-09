@@ -1,0 +1,5 @@
+# ESPHome secrets and build output
+secrets.yaml
+.esphome/
+**/.esphome/
+*.bin
