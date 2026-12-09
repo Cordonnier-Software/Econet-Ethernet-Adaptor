@@ -5,7 +5,7 @@ Third-party projects
 
 This repository contains configuration and documentation only. At build time
 the configuration downloads and uses these projects, which are NOT covered by
-the license above and remain under their own licenses:
+this repository's MIT license (LICENSE) and remain under their own licenses:
 
   ESPHome         https://esphome.io
                   https://github.com/esphome/esphome
