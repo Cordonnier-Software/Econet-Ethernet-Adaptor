@@ -41,6 +41,11 @@ adds an Ethernet hardware build, a parts list, wiring and a tested configuration
 
 ## Wiring diagram
 
+[![Wiring diagram: WT32-ETH01 to MAX13487 module to Rheem EcoNet port](wiring-diagram.png)](wiring-diagram.png)
+
+Click the image for full size. The source is [`wiring-diagram.svg`](wiring-diagram.svg). A text
+version follows:
+
 ```
                 ┌────────────────────┐                     ┌────────────────────┐
   +5V supply ───┤ 5V                 │                     │                5V0 ├─── +5V supply
